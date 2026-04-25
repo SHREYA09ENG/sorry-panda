@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BBU ❤️ PANDA - Sorry Game</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    color: white;
+    text-align: center;
+}
+
+/* HEADER */
+.header {
+    padding: 15px;
+    font-size: 22px;
+    background: rgba(0,0,0,0.2);
+}
+
+/* GAME BOX */
+.game-box {
+    background: white;
+    color: #333;
+    width: 60%;
+    margin: 30px auto;
+    padding: 25px;
+    border-radius: 20px;
+}
+
+/* BUTTONS */
+button {
+    padding: 12px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 20px;
+    background: #ff4d6d;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background: #e63950;
+}
+
+/* PROGRESS BAR */
+.progress {
+    width: 60%;
+    margin: 20px auto;
+    background: rgba(255,255,255,0.3);
+    border-radius: 20px;
+}
+
+.progress-bar {
+    height: 10px;
+    width: 0%;
+    background: #fff;
+    border-radius: 20px;
+}
+
+/* HIDDEN */
+.hidden {
+    display: none;
+}
+
+/* SCORE */
+.score {
+    font-size: 18px;
+    margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 MUSIC -->
+<audio id="bgMusic" loop>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<div class="header">
+    🎮 BBU ❤️ PANDA - Fix My Mistake Game
+</div>
+
+<div class="score">Score: <span id="score">0</span></div>
+
+<div class="progress">
+    <div class="progress-bar" id="progressBar"></div>
+</div>
+
+<div class="game-box" id="gameBox">
+    <h2>Level 1 💭</h2>
+    <p>What do I feel for you?</p>
+
+    <button onclick="wrong()">Timepass 😒</button>
+    <button onclick="correct(1)">Endless Love ❤️</button>
+</div>
+
+<div class="game-box hidden" id="level2">
+    <h2>Level 2 💭</h2>
+    <p>Can I stay without you?</p>
+
+    <button onclick="wrong()">Yes 😶</button>
+    <button onclick="correct(2)">Never 😭❤️</button>
+</div>
+
+<div class="game-box hidden" id="level3">
+    <h2>Level 3 💌</h2>
+    <p>Will you forgive me PANDA?</p>
+
+    <button onclick="winGame()">Yes ❤️</button>
+    <button id="noBtn" onmouseover="moveNo()">No 😏</button>
+</div>
+
+<div class="game-box hidden" id="winScreen">
+    <h2>🎉 You Won My Heart Again ❤️</h2>
+    <p>
+        Panda... I'm really sorry 😔<br><br>
+        I messed up, but my love is real ❤️<br><br>
+        You are my everything 💖<br><br>
+        I love you... please stay 🥺
+    </p>
+
+    <button onclick="hearts()">Celebrate ❤️</button>
+</div>
+
+<script>
+let score = 0;
+const music = document.getElementById("bgMusic");
+
+// autoplay fallback
+window.onload = () => {
+    music.play().catch(() => {});
+};
+
+function updateScore(points) {
+    score += points;
+    document.getElementById("score").innerText = score;
+}
+
+function updateProgress(percent) {
+    document.getElementById("progressBar").style.width = percent + "%";
+}
+
+function correct(level) {
+    music.play();
+    updateScore(10);
+
+    if (level === 1) {
+        updateProgress(33);
+        document.getElementById("level2").classList.remove("hidden");
+    } 
+    else if (level === 2) {
+        updateProgress(66);
+        document.getElementById("level3").classList.remove("hidden");
+    }
+}
+
+function wrong() {
+    updateScore(-5);
+    alert("Wrong answer 😭 try again...");
+}
+
+function winGame() {
+    updateProgress(100);
+    document.getElementById("winScreen").classList.remove("hidden");
+}
+
+function moveNo() {
+    let btn = document.getElementById("noBtn");
+    btn.style.position = "absolute";
+    btn.style.left = Math.random() * window.innerWidth + "px";
+    btn.style.top = Math.random() * window.innerHeight + "px";
+}
+
+function hearts() {
+    for (let i = 0; i < 50; i++) {
+        let heart = document.createElement("div");
+        heart.innerHTML = "❤️";
+        heart.style.position = "fixed";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.top = "-10px";
+        heart.style.fontSize = "24px";
+        document.body.appendChild(heart);
+
+        let fall = setInterval(() => {
+            let top = parseInt(heart.style.top);
+            if (top > window.innerHeight) {
+                clearInterval(fall);
+                heart.remove();
+            } else {
+                heart.style.top = top + 5 + "px";
+            }
+        }, 50);
+    }
+}
+</script>
+
+</body>
+</html>
